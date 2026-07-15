@@ -46,6 +46,7 @@ async function fetchWeather(coordinates: Coordinates): Promise<Weather> {
         feels_like: data.feels_like,
         humidity: data.humidity,
         wind_speed: data.wind_speed,
+        cloud_pct: data.cloud_pct,
     };
 }
 

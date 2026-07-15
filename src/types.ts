@@ -10,4 +10,5 @@ export interface Weather {
     feels_like: number;
     humidity: number;
     wind_speed: number;
+    cloud_pct: number;
 }

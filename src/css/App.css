@@ -86,6 +86,11 @@ aside {
     gap: 1rem;
     flex: 1;
     padding: 2rem;
+    background: slategrey;
+}
+
+.cloud-pct {
+    color: white;
 }
 
 /* add dark mode */

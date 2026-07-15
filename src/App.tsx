@@ -10,11 +10,14 @@ const queryClient = new QueryClient();
 
 function App() {
     const [location, setLocation] = useState<Location | null>(null);
+    const [unit, setUnit] = useState<"metric" | "imperial">("metric");
 
     const handleSubmit = (formData: FormData) => {
         const city = formData.get("city") as string;
         const country = formData.get("country") as string;
+        const unit = formData.get("unit") as "metric" | "imperial";
         setLocation({ city, country });
+        setUnit(unit);
     };
 
     return (
@@ -27,11 +30,16 @@ function App() {
                         <input id="city" name="city" type="text" required placeholder="City" />
                         <label htmlFor="country">Country</label>
                         <input id="country" name="country" type="text" required placeholder="Country" />
+                        <label htmlFor="unit">Unit</label>
+                        <select id="unit" name="unit">
+                            <option value="metric">Metric</option>
+                            <option value="imperial">Imperial</option>
+                        </select>
                         <button>Check my weather</button>
                     </form>
                 </section>
 
-                <aside>{location && <WeatherPanel location={location} />}</aside>
+                <aside>{location && <WeatherPanel location={location} unit={unit} />}</aside>
             </div>
         </QueryClientProvider>
     );
